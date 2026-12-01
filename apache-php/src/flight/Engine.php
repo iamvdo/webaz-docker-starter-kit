@@ -24,62 +24,56 @@ use Psr\Container\ContainerInterface;
  * It is responsible for loading an HTTP request, running the assigned services,
  * and generating an HTTP response.
  *
- * @license MIT, http://flightphp.com/license
- * @copyright Copyright (c) 2011, Mike Cao <mike@mikecao.com>
+ * @copyright 2011-2026, Mike Cao https://mikecao.com, n0nag0n <n0nag0n@sky-9.com>
  *
- * # Core methods
- * @method void start() Starts engine
- * @method void stop() Stops framework and outputs current response
- * @method void halt(int $code = 200, string $message = '', bool $actuallyExit = true) Stops processing and returns a given response.
+ * @method void start()
+ * @method void stop()
+ * @method void halt(int $code = 200, string $message = '', bool $actuallyExit = true)
+ * @method EventDispatcher eventDispatcher()
+ * @method Route route(string $pattern, callable|string|array $callback, bool $pass_route = false, string $alias = '')
+ * @method void group(string $pattern, callable $callback, array $group_middlewares = [])
+ * @method Route post(string $pattern, callable|string|array $callback, bool $pass_route = false, string $alias = '')
+ * @method Route put(string $pattern, callable|string|array $callback, bool $pass_route = false, string $alias = '')
+ * @method Route patch(string $pattern, callable|string|array $callback, bool $pass_route = false, string $alias = '')
+ * @method Route delete(string $pattern, callable|string|array $callback, bool $pass_route = false, string $alias = '')
+ * @method void resource(string $pattern, string $controllerClass, array $methods = [])
+ * @method Router router()
+ * @method string getUrl(string $alias)
+ * @method void render(string $file, array $data = null, string $key = null)
+ * @method View view()
+ * @method void onEvent(string $event, callable $callback)
+ * @method void triggerEvent(string $event, ...$args)
+ * @method Request request()
+ * @method Response response()
+ * @method void error(Throwable $e)
+ * @method void notFound()
+ * @method void methodNotFound(Route $route)
+ * @method void redirect(string $url, int $code = 303)
+ * @method void json($data, int $code = 200, bool $encode = true, string $charset = 'utf-8', int $option = 0)
+ * @method void jsonHalt($data, int $code = 200, bool $encode = true, string $charset = 'utf-8', int $option = 0)
+ * @method void jsonp($data, string $param = 'jsonp', int $code = 200, bool $encode = true, string $charset = 'utf-8', int $option = 0)
+ * @method void etag(string $id, string $type = 'strong')
+ * @method void lastModified(int $time)
+ * @method void download(string $filePath)
  *
- * # Class registration
- * @method EventDispatcher eventDispatcher() Gets event dispatcher
- *
- * # Routing
- * @method Route route(string $pattern, callable|string|array{0: class-string, 1: string} $callback, bool $pass_route = false, string $alias = '')
- * Routes a URL to a callback function with all applicable methods
- * @method void group(string $pattern, callable $callback, (class-string|callable|array{0: class-string, 1: string})[] $group_middlewares = [])
- * Groups a set of routes together under a common prefix.
- * @method Route post(string $pattern, callable|string|array{0: class-string, 1: string} $callback, bool $pass_route = false, string $alias = '')
- * Routes a POST URL to a callback function.
- * @method Route put(string $pattern, callable|string|array{0: class-string, 1: string} $callback, bool $pass_route = false, string $alias = '')
- * Routes a PUT URL to a callback function.
- * @method Route patch(string $pattern, callable|string|array{0: class-string, 1: string} $callback, bool $pass_route = false, string $alias = '')
- * Routes a PATCH URL to a callback function.
- * @method Route delete(string $pattern, callable|string|array{0: class-string, 1: string} $callback, bool $pass_route = false, string $alias = '')
- * Routes a DELETE URL to a callback function.
- * @method void resource(string $pattern, class-string $controllerClass, array<string, string|array<string>> $methods = [])
- * Adds standardized RESTful routes for a controller.
- * @method Router router() Gets router
- * @method string getUrl(string $alias) Gets a url from an alias
- *
- * # Views
- * @method void render(string $file, ?array<string,mixed> $data = null, ?string $key = null) Renders template
- * @method View view() Gets current view
- *
- * # Events
- * @method void onEvent(string $event, callable $callback) Registers a callback for an event.
- * @method void triggerEvent(string $event, ...$args) Triggers an event.
- *
- * # Request-Response
- * @method Request request() Gets current request
- * @method Response response() Gets current response
- * @method void error(Throwable $e) Sends an HTTP 500 response for any errors.
- * @method void notFound() Sends an HTTP 404 response when a URL is not found.
- * @method void redirect(string $url, int $code = 303)  Redirects the current request to another URL.
- * @method void json(mixed $data, int $code = 200, bool $encode = true, string $charset = 'utf-8', int $option = 0)
- * Sends a JSON response.
- * @method void jsonHalt(mixed $data, int $code = 200, bool $encode = true, string $charset = 'utf-8', int $option = 0)
- * Sends a JSON response and immediately halts the request.
- * @method void jsonp(mixed $data, string $param = 'jsonp', int $code = 200, bool $encode = true, string $charset = 'utf-8', int $option = 0)
- * Sends a JSONP response.
- *
- * # HTTP methods
- * @method void etag(string $id, ('strong'|'weak') $type = 'strong') Handles ETag HTTP caching.
- * @method void lastModified(int $time) Handles last modified HTTP caching.
- * @method void download(string $filePath) Downloads a file
- *
- * phpcs:disable PSR2.Methods.MethodDeclaration.Underscore
+ * @phpstan-method void registerContainerHandler(ContainerInterface|callable(class-string<object> $id, array<int|string, mixed> $params): ?object $containerHandler)
+ * @phpstan-method Route route(string $pattern, callable|string|array{0: class-string, 1: string} $callback, bool $pass_route = false, string $alias = '')
+ * @phpstan-method void group(string $pattern, callable $callback, (class-string|callable|array{0: class-string, 1: string})[] $group_middlewares = [])
+ * @phpstan-method Route post(string $pattern, callable|string|array{0: class-string, 1: string} $callback, bool $pass_route = false, string $alias = '')
+ * @phpstan-method Route put(string $pattern, callable|string|array{0: class-string, 1: string} $callback, bool $pass_route = false, string $alias = '')
+ * @phpstan-method Route patch(string $pattern, callable|string|array{0: class-string, 1: string} $callback, bool $pass_route = false, string $alias = '')
+ * @phpstan-method Route delete(string $pattern, callable|string|array{0: class-string, 1: string} $callback, bool $pass_route = false, string $alias = '')
+ * @phpstan-method void resource(string $pattern, class-string $controllerClass, array<string, string|array<string>> $methods = [])
+ * @phpstan-method string getUrl(string $alias, array<string, mixed> $params = [])
+ * @phpstan-method void before(string $name, Closure(array<int, mixed> &$params, string &$output): (void|false) $callback)
+ * @phpstan-method void after(string $name, Closure(array<int, mixed> &$params, string &$output): (void|false) $callback)
+ * @phpstan-method void set(string|iterable<string, mixed> $key, ?mixed $value = null)
+ * @phpstan-method mixed get(?string $key)
+ * @phpstan-method void render(string $file, ?array<string, mixed> $data = null, ?string $key = null)
+ * @phpstan-method void json(mixed $data, int $code = 200, bool $encode = true, string $charset = "utf8", int $encodeOption = 0, int $encodeDepth = 512)
+ * @phpstan-method void jsonHalt(mixed $data, int $code = 200, bool $encode = true, string $charset = 'utf-8', int $option = 0)
+ * @phpstan-method void jsonp(mixed $data, string $param = 'jsonp', int $code = 200, bool $encode = true, string $charset = "utf8", int $encodeOption = 0, int $encodeDepth = 512)
+ * @license https://docs.flightphp.com/license MIT
  */
 class Engine
 {
@@ -93,6 +87,7 @@ class Engine
         'halt',
         'error',
         'notFound',
+        'methodNotFound',
         'render',
         'redirect',
         'etag',
@@ -193,6 +188,7 @@ class Engine
         $this->loader->register('view', View::class, [], function (View $view) use ($self) {
             $view->path = $self->get('flight.views.path');
             $view->extension = $self->get('flight.views.extension');
+            $view->restrictToPath = (bool) $self->get('flight.views.restrict_to_path');
         });
 
         foreach (self::MAPPABLE_METHODS as $name) {
@@ -204,10 +200,13 @@ class Engine
         $this->set('flight.case_sensitive', false);
         $this->set('flight.handle_errors', true);
         $this->set('flight.log_errors', false);
+        $this->set('flight.debug', false);
         $this->set('flight.views.path', './views');
         $this->set('flight.views.extension', '.php');
+        $this->set('flight.views.restrict_to_path', false);
         $this->set('flight.content_length', true);
         $this->set('flight.v2.output_buffering', false);
+        $this->set('flight.allow_method_override', true);
 
         // Startup configuration
         $this->before('start', function () use ($self) {
@@ -225,6 +224,24 @@ class Engine
             // which causes a lot of problems. This will be removed
             // in v4
             $self->response()->v2_output_buffering = $this->get('flight.v2.output_buffering');
+
+            // Propagate method override setting to Request.
+            // Assign the static on the class first — do not call request() before this,
+            // or Request's constructor caches the method while the flag is still the default (true).
+            Request::$allowMethodOverride = (bool) $self->get('flight.allow_method_override');
+
+            // If a Request was already built earlier (common: apps touch request() before start)
+            // while override was still enabled, refresh the cached verb when override is off
+            // and an override input is present. When no override input exists, leave any
+            // intentional manual method assignment alone.
+            if (Request::$allowMethodOverride === false) {
+                $hasOverrideInput = Request::getVar('HTTP_X_HTTP_METHOD_OVERRIDE') !== ''
+                    || isset($_REQUEST['_method']);
+                if ($hasOverrideInput === true) {
+                    $request = $self->request();
+                    $request->method = Request::getMethod();
+                }
+            }
         });
 
         $this->initialized = true;
@@ -267,7 +284,8 @@ class Engine
     /**
      * Registers the container handler
      *
-     * @param ContainerInterface|callable(class-string<T> $id, array<int|string, mixed> $params): ?T $containerHandler Callback function or PSR-11 Container object that sets the container and how it will inject classes
+     * @param ContainerInterface|callable(class-string<T> $id, array<int|string, mixed> $params): ?T $containerHandler
+     * Callback function or PSR-11 Container object that sets the container and how it will inject classes
      *
      * @template T of object
      */
@@ -370,7 +388,7 @@ class Engine
      *
      * @param string|iterable<string, mixed> $key
      * Variable name as `string` or an iterable of `'varName' => $varValue`
-     * @param mixed $value Ignored if `$key` is an `iterable`
+     * @param ?mixed $value Ignored if `$key` is an `iterable`
      */
     public function set($key, $value = null): void
     {
@@ -451,7 +469,21 @@ class Engine
                 $middlewareObject = method_exists($middleware, $eventName) === true ? [$middleware, $eventName] : false;
 
                 // If the middleware is a string, we need to create the object and then call the event.
-            } elseif (is_string($middleware) === true && method_exists($middleware, $eventName) === true) {
+            } elseif (is_string($middleware) === true) {
+                if (class_exists($middleware) === false) {
+                    if (ob_get_level() > (getenv('PHPUNIT_TEST') ? 1 : 0)) {
+                        ob_end_clean();
+                    }
+
+                    throw new Exception(
+                        "Middleware class '$middleware' not found. Is it being correctly autoloaded with Flight::path()?"
+                    );
+                }
+
+                if (method_exists($middleware, $eventName) === false) {
+                    continue;
+                }
+
                 $resolvedClass = null;
 
                 // if there's a container assigned, we should use it to create the object
@@ -459,14 +491,19 @@ class Engine
                     $resolvedClass = $this->dispatcher->resolveContainerClass($middleware, $params);
                     // otherwise just assume it's a plain jane class, so inject the engine
                     // just like in Dispatcher::invokeCallable()
-                } elseif (class_exists($middleware) === true) {
+                } else {
                     $resolvedClass = new $middleware($this);
                 }
 
-                // If something was resolved, create an array callable that will be passed in later.
-                if ($resolvedClass !== null) {
-                    $middlewareObject = [$resolvedClass, $eventName];
+                if ($resolvedClass === null) {
+                    if (ob_get_level() > (getenv('PHPUNIT_TEST') ? 1 : 0)) {
+                        ob_end_clean();
+                    }
+
+                    throw new Exception("Middleware class '$middleware' could not be resolved.");
                 }
+
+                $middlewareObject = [$resolvedClass, $eventName];
             }
 
             // If nothing was resolved, go to the next thing
@@ -488,7 +525,14 @@ class Engine
             // Which loosely translates to $class->$method($params)
             $start = microtime(true);
             $middlewareResult = $middlewareObject($params);
-            $this->triggerEvent('flight.middleware.executed', $route, $middleware, $eventName, microtime(true) - $start);
+
+            $this->triggerEvent(
+                'flight.middleware.executed',
+                $route,
+                $middleware,
+                $eventName,
+                microtime(true) - $start
+            );
 
             if ($useV3OutputBuffering === true) {
                 $this->response()->write(ob_get_clean());
@@ -564,6 +608,15 @@ class Engine
                 $params[] = $route;
             }
 
+            // OPTIONS request handling
+            if ($request->method === 'OPTIONS') {
+                $allowedMethods = $route->methods;
+                $response->status(204)
+                    ->header('Allow', implode(', ', $allowedMethods))
+                    ->send();
+                return;
+            }
+
             // If this route is to be streamed, we need to output the headers now
             if ($route->is_streamed === true) {
                 if (count($route->streamed_headers) > 0) {
@@ -612,7 +665,7 @@ class Engine
                 $response->write(ob_get_clean());
             }
 
-            // Run any before middlewares
+            // Run any after middlewares
             if (count($route->middleware) > 0) {
                 // process the middleware in reverse order now
                 $atLeastOneMiddlewareFailed = $this->processMiddleware($route, 'after');
@@ -646,7 +699,7 @@ class Engine
             // Get the previous route and check if the method failed, but the URL was good.
             $lastRouteExecuted = $router->executedRoute;
             if ($lastRouteExecuted !== null && $lastRouteExecuted->matchUrl($request->url) === true && $lastRouteExecuted->matchMethod($request->method) === false) {
-                $this->halt(405, 'Method Not Allowed', empty(getenv('PHPUNIT_TEST')));
+                $this->methodNotFound($lastRouteExecuted);
             } else {
                 $this->notFound();
             }
@@ -661,16 +714,24 @@ class Engine
     public function _error(Throwable $e): void
     {
         $this->triggerEvent('flight.error', $e);
-        $msg = sprintf(
-            <<<'HTML'
-            <h1>500 Internal Server Error</h1>
-                <h3>%s (%s)</h3>
-                <pre>%s</pre>
-            HTML, // phpcs:ignore
-            $e->getMessage(),
-            $e->getCode(),
-            $e->getTraceAsString()
-        );
+
+        if ($this->get('flight.debug') === true) {
+            $msg = sprintf(
+                <<<'HTML'
+                <h1>500 Internal Server Error</h1>
+                    <h3>%s (%s)</h3>
+                    <pre>%s</pre>
+                HTML, // phpcs:ignore
+                htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8'),
+                $e->getCode(),
+                htmlspecialchars($e->getTraceAsString(), ENT_QUOTES, 'UTF-8')
+            );
+        } else {
+            if ($this->get('flight.log_errors') === true) {
+                error_log($e->getMessage() . "\n" . $e->getTraceAsString());
+            }
+            $msg = '<h1>500 Internal Server Error</h1>';
+        }
 
         try {
             $this->response()
@@ -842,6 +903,24 @@ class Engine
     }
 
     /**
+     * Function to run if the route has been found but not the method.
+     *
+     * @param Route $route - The executed route
+     *
+     * @return void
+     */
+    public function _methodNotFound(Route $route): void
+    {
+        $this->response()->setHeader('Allow', implode(', ', $route->methods));
+
+        $this->halt(
+            405,
+            'Method Not Allowed. Allowed Methods are: ' . implode(', ', $route->methods),
+            empty(getenv('PHPUNIT_TEST'))
+        );
+    }
+
+    /**
      * Redirects the current request to another URL.
      *
      * @param int $code HTTP status code
@@ -855,7 +934,7 @@ class Engine
         }
 
         // Append base url to redirect url
-        if ($base !== '/'   && strpos($url, '://') === false) {
+        if ($base !== '/' && strpos($url, '://') === false) {
             $url = $base . preg_replace('#/+#', '/', '/' . $url);
         }
 
@@ -966,7 +1045,11 @@ class Engine
         int $option = 0
     ): void {
         $json = $encode ? Json::encode($data, $option) : $data;
-        $callback = $this->request()->query[$param];
+        $callback = (string) $this->request()->query[$param];
+
+        if ($callback !== '' && !preg_match('/^[A-Za-z_$][\w$.]{0,127}$/', $callback)) {
+            throw new Exception('Invalid JSONP callback name.');
+        }
 
         $this->response()
             ->status($code)
@@ -981,14 +1064,15 @@ class Engine
      * Downloads a file
      *
      * @param string $filePath The path to the file to download
+     * @param string $fileName The name the file should be downloaded as
      *
      * @throws Exception If the file cannot be found
      *
      * @return void
      */
-    public function _download(string $filePath): void
+    public function _download(string $filePath, string $fileName = ''): void
     {
-        $this->response()->downloadFile($filePath);
+        $this->response()->downloadFile($filePath, $fileName);
     }
 
     /**
@@ -1020,8 +1104,8 @@ class Engine
     public function _lastModified(int $time): void
     {
         $this->response()->header('Last-Modified', gmdate('D, d M Y H:i:s \G\M\T', $time));
-		$request = $this->request();
-		$ifModifiedSince = $request->header('If-Modified-Since');
+        $request = $this->request();
+        $ifModifiedSince = $request->header('If-Modified-Since');
 
         $hit = isset($ifModifiedSince) && strtotime($ifModifiedSince) === $time;
         $this->triggerEvent('flight.cache.checked', 'lastModified', $hit, 0.0);

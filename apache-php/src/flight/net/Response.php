@@ -12,8 +12,8 @@ use flight\core\EventDispatcher;
  * contains the response headers, HTTP status code, and response
  * body.
  *
- * @license MIT, http://flightphp.com/license
- * @copyright Copyright (c) 2011, Mike Cao <mike@mikecao.com>
+ * @copyright 2011 Mike Cao https://mikecao.com
+ * @license https://docs.flightphp.com/license MIT
  */
 class Response
 {
@@ -324,7 +324,7 @@ class Response
             );
             // @codeCoverageIgnoreEnd
         } else {
-			$serverProtocol = Request::getVar('SERVER_PROTOCOL') ?: 'HTTP/1.1';
+            $serverProtocol = Request::getVar('SERVER_PROTOCOL') ?: 'HTTP/1.1';
             $this->setRealHeader(
                 sprintf(
                     '%s %d %s',
@@ -484,10 +484,14 @@ class Response
      * Downloads a file.
      *
      * @param string $filePath The path to the file to be downloaded.
+     * @param string $fileName The name the downloaded file should have.
+     * If not provided or is an empty string, the name of the file on disk will be used.
+     *
+     * @throws Exception If the file cannot be found.
      *
      * @return void
      */
-    public function downloadFile(string $filePath): void
+    public function downloadFile(string $filePath, string $fileName = ''): void
     {
         if (file_exists($filePath) === false) {
             throw new Exception("$filePath cannot be found.");
@@ -498,10 +502,16 @@ class Response
         $mimeType = mime_content_type($filePath);
         $mimeType = $mimeType !== false ? $mimeType : 'application/octet-stream';
 
+        // Sanitize filename to prevent header injection
+        $fileName = str_replace(["\r", "\n", '"'], '', $fileName);
+        if ($fileName === '') {
+            $fileName = basename($filePath);
+        }
+
         $this->send();
         $this->setRealHeader('Content-Description: File Transfer');
         $this->setRealHeader('Content-Type: ' . $mimeType);
-        $this->setRealHeader('Content-Disposition: attachment; filename="' . basename($filePath) . '"');
+        $this->setRealHeader('Content-Disposition: attachment; filename="' . $fileName . '"');
         $this->setRealHeader('Expires: 0');
         $this->setRealHeader('Cache-Control: must-revalidate');
         $this->setRealHeader('Pragma: public');

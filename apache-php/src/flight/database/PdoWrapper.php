@@ -9,6 +9,9 @@ use flight\util\Collection;
 use PDO;
 use PDOStatement;
 
+/**
+ * @deprecated version 3.18.0 - Use SimplePdo instead
+ */
 class PdoWrapper extends PDO
 {
     /** @var bool $trackApmQueries Whether to track application performance metrics (APM) for queries. */
@@ -24,13 +27,18 @@ class PdoWrapper extends PDO
      * Constructor for the PdoWrapper class.
      *
      * @param string $dsn The Data Source Name (DSN) for the database connection.
-     * @param string|null $username The username for the database connection.
-     * @param string|null $password The password for the database connection.
-     * @param array<string, mixed>|null $options An array of options for the PDO connection.
+     * @param ?string $username The username for the database connection.
+     * @param ?string $password The password for the database connection.
+     * @param ?mixed[] $options An array of options for the PDO connection.
      * @param bool $trackApmQueries Whether to track application performance metrics (APM) for queries.
      */
-    public function __construct(?string $dsn = null, ?string $username = '', ?string $password = '', ?array $options = null, bool $trackApmQueries = false)
-    {
+    public function __construct(
+        ?string $dsn = null,
+        ?string $username = '',
+        ?string $password = '',
+        ?array $options = null,
+        bool $trackApmQueries = false
+    ) {
         parent::__construct($dsn, $username, $password, $options);
         $this->trackApmQueries = $trackApmQueries;
         if ($this->trackApmQueries === true) {
@@ -83,11 +91,14 @@ class PdoWrapper extends PDO
      * @param string $sql   - Ex: "SELECT id FROM table WHERE something = ?"
      * @param array<int|string,mixed> $params - Ex: [ $something ]
      *
-     * @return mixed
+     * @return mixed|false
      */
     public function fetchField(string $sql, array $params = [])
     {
         $result = $this->fetchRow($sql, $params);
+        if ($result === null || count($result) === 0) {
+            return false;
+        }
         $data = $result->getData();
         return reset($data);
     }
@@ -100,9 +111,9 @@ class PdoWrapper extends PDO
      * @param string $sql   - Ex: "SELECT * FROM table WHERE something = ?"
      * @param array<int|string,mixed> $params - Ex: [ $something ]
      *
-     * @return Collection
+     * @return Collection|array<mixed,mixed>
      */
-    public function fetchRow(string $sql, array $params = []): Collection
+    public function fetchRow(string $sql, array $params = [])
     {
         $sql .= stripos($sql, 'LIMIT') === false ? ' LIMIT 1' : '';
         $result = $this->fetchAll($sql, $params);
@@ -120,7 +131,7 @@ class PdoWrapper extends PDO
      * @param string $sql   - Ex: "SELECT * FROM table WHERE something = ?"
      * @param array<int|string,mixed> $params   - Ex: [ $something ]
      *
-     * @return array<int,Collection>
+     * @return array<int,Collection|array<string,mixed>>
      */
     public function fetchAll(string $sql, array $params = [])
     {
