@@ -54,3 +54,10 @@ button:focus-visible {
   outline: 3px solid var(--texte);
   outline-offset: 3px;
 }
+
+/* MAP */
+
+#map {
+  height: 500px;
+  width: 100%;
+}

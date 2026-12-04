@@ -7,7 +7,7 @@ var map = new ol.Map({
     }),
 });
 
-// Initialiser la 
+// Initialiser la couche
 var layer = new ol.layer.Tile({
     source: new ol.source.TileWMS({
         url: 'http://localhost:8080/geoserver/wms',
@@ -18,36 +18,36 @@ var layer = new ol.layer.Tile({
 map.addLayer(layer);
 
 
-var monVecLayer = ol.layer.Vector({
-    source: new ol.source.Vector(),
-    style: new ol.style.Style({
-        stroke: new ol.style.Stroke({
-            color: 'red',
-            width: 5,
-        }),
-    }),
-});
+// var monVecLayer = ol.layer.Vector({
+//     source: new ol.source.Vector(),
+//     style: new ol.style.Style({
+//         stroke: new ol.style.Stroke({
+//             color: 'red',
+//             width: 5,
+//         }),
+//     }),
+// });
 
-map.addLayer(monVecLayer);
+// map.addLayer(monVecLayer);
 
-var wmsSource = layer.getSource();
+// var wmsSource = layer.getSource();
 
-map.on('click', (evt) => {
-    monVecLayer.getSource().clear();
-    let viewResolution = map.getView().getResolution();
-    let url = wmsSource.getFeatureInfoUrl(
-        evt.coordinate, // la coordonnée cliquée
-        viewResolution,
-        'EPSG:3857', // projection par défaut dans OpenLayers
-        {'INFO_FORMAT': 'application/json'} // format de retour souhaité
-    );
-    console.log("ICI", url);
-    fetch(url)
-    .then(result => result.json())
-    .then(r => {
-        let features = new ol.format.GeoJSON().readFeatures(r)
-        monVecLayer.getSource().addFeatures(features)
-    })
-});
+// map.on('click', (evt) => {
+//     monVecLayer.getSource().clear();
+//     let viewResolution = map.getView().getResolution();
+//     let url = wmsSource.getFeatureInfoUrl(
+//         evt.coordinate, // la coordonnée cliquée
+//         viewResolution,
+//         'EPSG:3857', // projection par défaut dans OpenLayers
+//         {'INFO_FORMAT': 'application/json'} // format de retour souhaité
+//     );
+//     console.log("ICI", url);
+//     fetch(url)
+//     .then(result => result.json())
+//     .then(r => {
+//         let features = new ol.format.GeoJSON().readFeatures(r)
+//         monVecLayer.getSource().addFeatures(features)
+//     })
+// });
 
 
