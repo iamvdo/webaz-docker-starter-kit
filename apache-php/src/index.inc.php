@@ -16,14 +16,6 @@ Flight::route('/jeu', function() {
 
 
 
-
-
-
-
-
-
-
-
 Flight::route('/test-db', function () {
     $host = 'db';
     $port = 5432;

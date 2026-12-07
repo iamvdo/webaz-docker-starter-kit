@@ -9,11 +9,13 @@ var map = new ol.Map({
 
 // Initialiser la couche
 var layer = new ol.layer.Tile({
-    source: new ol.source.TileWMS({
-        url: 'http://localhost:8080/geoserver/wms',
-        params: {'LAYERS': 'cours_d_eau', 'TILED': true},
+    source: new ol.source.XYZ({
+        url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     })
 });
+
 
 map.addLayer(layer);
 
