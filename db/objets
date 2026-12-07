@@ -1,0 +1,17 @@
+-- Activer PostGIS
+CREATE EXTENSION IF NOT EXISTS postgis;
+
+-- Créer une table points avec un champ géométrie
+CREATE TABLE points (
+    id SERIAL PRIMARY KEY,
+    name TEXT,
+    geom geometry(Point, 4326)
+);
+
+-- Insérer des données exemples
+INSERT INTO points (name, geom) VALUES
+('ENSG', ST_SetSRID(ST_MakePoint(48.8407, 2.5929), 4326)),
+('Chamas-Tacos_5eme_Lyon', ST_SetSRID(ST_MakePoint(45.7569, 4.8156), 4326)),
+('maison_Louisag', ST_SetSRID(ST_MakePoint(43.9923, 1.2559), 4326)),
+('maison_Sidodo', ST_SetSRID(ST_MakePoint(45.8084, 4.5987), 4326)),
+('La_Felicita', ST_SetSRID(ST_MakePoint(48.8347, 2.3706), 4326));
