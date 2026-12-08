@@ -7,7 +7,7 @@ var map = new ol.Map({
     }),
 });
 
-// Initialiser la couche
+// Initialiser la couche OSM
 var layer = new ol.layer.Tile({
     source: new ol.source.XYZ({
         url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
@@ -18,6 +18,16 @@ var layer = new ol.layer.Tile({
 
 
 map.addLayer(layer);
+
+
+var marker_fontainebleau = new ol.layer.Vector({
+    source: new ol.source.Vector({
+        features: [
+            new ol.Feature(new ol.geom.Point(ol.proj.fromLonLat([2.5062947, 48.4104619]))),
+        ],
+    }),
+});
+map.addLayer(marker_fontainebleau);
 
 
 // var monVecLayer = ol.layer.Vector({
