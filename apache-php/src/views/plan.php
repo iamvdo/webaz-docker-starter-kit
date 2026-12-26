@@ -51,7 +51,7 @@
     <div id='triche'>
         <label>
             <input type="checkbox" id='activer_triche'>
-            tricher
+            Tricher
         </label>
     </div>
     <script src="/assets/js/plan.js"></script>
