@@ -3,6 +3,7 @@
 declare(strict_types=1);
 require_once 'flight/Flight.php';
 
+// include('connect.php');
 
 
 
@@ -153,6 +154,11 @@ Flight::route('POST /api/score', function () {
         'temps' => (int)$temps
     ], 201);
 
+});
+
+//ACCUEIL ET TABLEAU DES SCORES
+Flight::route('/score', function() {
+    Flight::render('accueil');
 });
 
 Flight::start();
