@@ -3,7 +3,6 @@
 declare(strict_types=1);
 require_once 'flight/Flight.php';
 
-// include('connect.php');
 
 
 
@@ -131,8 +130,8 @@ Flight::route('POST /api/score', function () {
 
     $donnees = json_decode(file_get_contents('php://input'), true);
 
-    $pseudo = trim($donnees['pseudo'] ?? '');
-    $temps = $donnees['temps'] ?? null;
+    $pseudo = trim($donnees["pseudo"] ?? '');
+    $temps = $donnees["temps"] ?? null;
 
     $link = pg_connect("host=$host port=$port dbname=$dbname user=$user password=$pass");
 // returning permet de récupérer id du nouveau score
@@ -150,40 +149,19 @@ Flight::route('POST /api/score', function () {
     Flight::json([
         'message' => 'score enregistré',
         'id' => $resultat['id'],
-        'pseudo' => $pseudo,
-        'temps' => (int)$temps
+        "pseudo" => $pseudo,
+        "temps" => (int)$temps
     ], 201);
 
 });
 
 //ACCUEIL ET TABLEAU DES SCORES
 Flight::route('/score', function() {
-
     Flight::render('accueil');
     
 });
 
-Flight::route('/api/score', function () {
-    $host = 'db';
-    $port = 5432;
-    $dbname = 'mydb';
-    $user = 'postgres';
-    $pass = 'postgres';
-    $link = pg_connect("host=$host port=$port dbname=$dbname user=$user password=$pass");
 
-    $sql = "SELECT * FROM score
-    LIMIT 10
-    ORDER BY temps DESC"
-    
-    $query = pg_query($link, $sql);
-    $results = pg_fetch_all($query);
-
-    foreach ($results as &$score) {
-        $score=Score($score);
-    }
-    unset($score);
-    Flight::json($results);
-});
 Flight::start();
 ?>
 

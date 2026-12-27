@@ -20,7 +20,7 @@
     </div>
 <!--JEU-->
     <div id="jeu">
-        <!--leaflet y affcihe carte interactive et marqueurs objets-->
+        <!--leaflet y affiche carte interactive et marqueurs objets-->
         <div id="map"></div>
 
         <div id="message">
@@ -32,7 +32,7 @@
                 <!--INVENTAIRE-->
                 <div id="Inventaire">
                     <h2>Inventaire</h2>
-                    <!--Eaffiche objets récupérés, parcours tavleau inventaire-->
+                    <!--Affiche objets récupérés, parcours tableau inventaire-->
                     <div id="objets_inventaire">
                         <img
                             v-for="objet in inventaire"

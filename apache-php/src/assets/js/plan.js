@@ -299,14 +299,12 @@ function afficherObjet(objet, objets) {
           Tu peux retenter ta chance, à tes risques et péril ...
         </p>
 
-        <button id="bouton_accueil">
+        <button id="bouton_accueil" onclick="window.location.href='score'">
           Retour à l'accueil
         </button>
       `;
 
       retirerObjet(marker);
-
-      //LIEN ACCEUILLLLLL!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     }
   });
 }
