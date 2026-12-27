@@ -1,4 +1,3 @@
-
 /* style.css : page d'accueil "Les grimpos" */
 
 :root {
@@ -56,25 +55,24 @@ button:focus-visible {
 }
 
 /* Header */
-.barre { 
+.barre {
   width: 100%;
-  display: flex; 
-  align-items: center; 
-  justify-content: space-between; 
-  gap: 1rem; 
-  padding: 1rem 2rem; 
-  background: #23301f; 
-  color: white; 
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background: #23301f;
+  color: white;
 }
+
 /* Plateau */
 #jeu {
-  display: flex;      /* côte à côte */
+  display: flex;
   gap: 1rem;
-  width: 100%;        /* nécessaire à cause de align-items: center */
+  width: 100%;
   height: 500px;
 }
-
-
 
 /* CARNET DE GRIMPE */
 #panneau {
@@ -110,11 +108,11 @@ button:focus-visible {
   text-align: justify;
 }
 
-.marque { 
-  font-size: 1.5rem; 
-  color: white; 
-  text-decoration: none; 
-  font-weight: bold; 
+.marque {
+  font-size: 1.5rem;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
 }
 
 /* SAISIE DU CODE */
@@ -140,7 +138,7 @@ button:focus-visible {
   font: inherit;
   font-size: 1.5rem;
   text-align: center;
-  letter-spacing: .5rem;          /* espace les chiffres comme un digicode */
+  letter-spacing: .5rem;
   color: var(--texte);
   background: #fff;
   border: 2px solid var(--texte);
@@ -155,4 +153,108 @@ button:focus-visible {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(209, 88, 31, 0.3);
+}
+
+
+/* ======================================== */
+/* AJOUT : BARRE DE PROGRESSION             */
+/* ======================================== */
+
+/* Conteneur de la barre de progression */
+.progression {
+  padding: 1rem;
+  border-bottom: 1px solid var(--fond);
+}
+
+/* Titre de la progression */
+.progression h2 {
+  margin: 0 0 .6rem;
+  font-size: 1.15rem;
+}
+
+/* Apparence de la barre de progression */
+.progression progress {
+  width: 100%;
+  height: 1rem;
+
+  /* Utilise la couleur orange du site */
+  accent-color: var(--accent);
+}
+
+/* Texte sous la barre de progression */
+#panneau .progression p {
+  text-align: center;
+  margin: .4rem 0 0;
+  font-size: .9rem;
+}
+
+/* MODIFICATION : permettre de défiler dans le panneau
+   si le contenu dépasse la hauteur disponible */
+#panneau {
+  min-width: 0;
+  overflow-y: auto;
+}
+
+
+/* ======================================== */
+/* AJOUT : ÉCRAN DE VICTOIRE                */
+/* ======================================== */
+
+/* Fond qui recouvre l'ensemble de la page */
+.victoire-fond {
+
+  /* Fixe le fond sur toute la fenêtre */
+  position: fixed;
+  inset: 0;
+
+  /* Place la fenêtre devant la carte */
+  z-index: 1000;
+
+  /* Centre la fenêtre de victoire */
+  display: grid;
+  place-items: center;
+
+  padding: 1rem;
+
+  /* Assombrit la page derrière la fenêtre */
+  background: rgba(35, 48, 31, .82);
+}
+
+/* Fenêtre centrale de victoire */
+.victoire-carte {
+
+  /* Largeur maximale de la fenêtre */
+  width: min(100%, 480px);
+
+  /* Espacement intérieur */
+  padding: 2rem;
+
+  /* Bordures arrondies */
+  border-radius: 16px;
+
+  /* Utilise le fond du site */
+  background: var(--fond);
+
+  /* Ajoute une ombre derrière la fenêtre */
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .25);
+}
+
+/* Texte LES GRIMPOS - 100 % */
+.victoire-label {
+  color: var(--accent-fonce);
+  font-weight: bold;
+  letter-spacing: .12em;
+}
+
+/* Titre Bravo, grimpeur ! */
+.victoire-carte h2 {
+  font-size: 2rem;
+  margin: .5rem 0;
+}
+
+/* Lien de retour à l'accueil */
+.victoire-carte a {
+  display: block;
+  margin-top: 1rem;
+  color: var(--texte);
 }
