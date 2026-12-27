@@ -287,7 +287,8 @@ function afficherObjet(objet, objets) {
     }
 
     // objet final : trophée
-    else if (Number(objet.id) === 7) {
+    else if (objet.type_objet === "final") {
+      console.log("fin chrono");
       // termine la partie si cliqué, arrête et enregistre le chrono
       terminerPartie();
       interfaceJeu.messageHtml = `
@@ -316,6 +317,7 @@ function afficherObjet(objet, objets) {
 function terminerPartie() {
   // arrêt chrono
   clearInterval(intervalChrono);
+  intervalChrono=null;
   // calcul temps
   tempsFinal = Math.floor((Date.now() - debutChrono) / 1000);
   //envoi score
@@ -326,7 +328,7 @@ function terminerPartie() {
     },
     body: JSON.stringify({
       pseudo: pseudo,
-      temps: tempsFinal,
+      temps: tempsFinal
     }),
   })
     .then((response) => response.json())
