@@ -31,6 +31,12 @@
                     <p>{{ indication.indice }}</p>
                 </div>
                 <p v-else>Aucune indication</p>
+
+                <form v-if="afficher_code" class="saisie-code" @submit.prevent="verifierCode(6)">
+                    <h3>Entrer le code de la carte bleue :</h3>
+                    <input type="password" name="password" v-model="code" maxlength="4">
+                    <button>Valider</button>
+                </form>
                 
             </div>
             <!-- carnet_de_grimpe -->
