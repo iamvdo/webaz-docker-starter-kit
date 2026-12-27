@@ -158,9 +158,32 @@ Flight::route('POST /api/score', function () {
 
 //ACCUEIL ET TABLEAU DES SCORES
 Flight::route('/score', function() {
+
     Flight::render('accueil');
+    
 });
 
+Flight::route('/api/score', function () {
+    $host = 'db';
+    $port = 5432;
+    $dbname = 'mydb';
+    $user = 'postgres';
+    $pass = 'postgres';
+    $link = pg_connect("host=$host port=$port dbname=$dbname user=$user password=$pass");
+
+    $sql = "SELECT * FROM score
+    LIMIT 10
+    ORDER BY temps DESC"
+    
+    $query = pg_query($link, $sql);
+    $results = pg_fetch_all($query);
+
+    foreach ($results as &$score) {
+        $score=Score($score);
+    }
+    unset($score);
+    Flight::json($results);
+});
 Flight::start();
 ?>
 
