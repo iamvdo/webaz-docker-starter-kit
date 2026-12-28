@@ -156,6 +156,7 @@ Flight::route('POST /api/score', function () {
 });
 
 //RECUPERATION SCORE PAR API
+//route GET pour pouvoir accéder au score avec fetch
 Flight::route('GET /api/score', function () {
 
     $host = 'db';
@@ -165,7 +166,10 @@ Flight::route('GET /api/score', function () {
     $pass = 'postgres';
 
     $link = pg_connect("host=$host port=$port dbname=$dbname user=$user password=$pass");
-    $query = pg_query($link, "SELECT pseudo, temps FROM score ORDER BY temps DESC");
+
+    //requête pour retirer les valeurs où le pseudo est vide ou le temps égal à zéro et sélectionner les autres dans l'ordre ascendant en secondes 
+    $query = pg_query($link, "DELETE FROM score WHERE pseudo IS NULL OR TRIM(pseudo) = '' OR temps IS NULL OR temps <= 0;
+    SELECT pseudo, temps FROM score ORDER BY temps ASC");
     $scores = pg_fetch_all($query) ?: [];
 
     Flight::json($scores);
