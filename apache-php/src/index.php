@@ -130,8 +130,8 @@ Flight::route('POST /api/score', function () {
 
     $donnees = json_decode(file_get_contents('php://input'), true);
 
-    $pseudo = trim($donnees['pseudo'] ?? '');
-    $temps = $donnees['temps'] ?? null;
+    $pseudo = trim($donnees["pseudo"] ?? '');
+    $temps = $donnees["temps"] ?? null;
 
     $link = pg_connect("host=$host port=$port dbname=$dbname user=$user password=$pass");
 // returning permet de récupérer id du nouveau score
@@ -149,11 +149,38 @@ Flight::route('POST /api/score', function () {
     Flight::json([
         'message' => 'score enregistré',
         'id' => $resultat['id'],
-        'pseudo' => $pseudo,
-        'temps' => (int)$temps
+        "pseudo" => $pseudo,
+        "temps" => (int)$temps
     ], 201);
 
 });
+
+//RECUPERATION SCORE PAR API
+//route GET pour pouvoir accéder au score avec fetch
+Flight::route('GET /api/score', function () {
+
+    $host = 'db';
+    $port = 5432;
+    $dbname = 'mydb';
+    $user = 'postgres';
+    $pass = 'postgres';
+
+    $link = pg_connect("host=$host port=$port dbname=$dbname user=$user password=$pass");
+
+    //requête pour retirer les valeurs où le pseudo est vide ou le temps égal à zéro et sélectionner les autres dans l'ordre ascendant en secondes 
+    $query = pg_query($link, "DELETE FROM score WHERE pseudo IS NULL OR TRIM(pseudo) = '' OR temps IS NULL OR temps <= 0;
+    SELECT pseudo, temps FROM score ORDER BY temps ASC");
+    $scores = pg_fetch_all($query) ?: [];
+
+    Flight::json($scores);
+});
+
+//ACCUEIL ET TABLEAU DES SCORES
+Flight::route('/score', function() {
+    Flight::render('accueil');
+    
+});
+
 
 Flight::start();
 ?>

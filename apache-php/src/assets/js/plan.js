@@ -300,14 +300,12 @@ function afficherObjet(objet, objets) {
           Tu peux retenter ta chance, à tes risques et péril ...
         </p>
 
-        <button id="bouton_accueil">
+        <button id="bouton_accueil" onclick="window.location.href='score'">
           Retour à l'accueil
         </button>
       `;
 
       retirerObjet(marker);
-
-      //LIEN ACCEUILLLLLL!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     }
   });
 }
@@ -352,6 +350,7 @@ fetch("/api/objets")
   });
 
 //RECUPERATION COUCHE GEOSERVER AVEC CARTE DE CHALEUR
+//récupérer l'url de la couche geoserver et son style
 const carte_chaleur = L.tileLayer.wms(
   "http://localhost:8080/geoserver/projet_web/wms",
   {
@@ -362,13 +361,17 @@ const carte_chaleur = L.tileLayer.wms(
     attribution: "Données GeoServer",
   },
 );
+
+//ajouter la carte de chaleur à la carte quand la checkbox est cochée
 function tricher_cochee() {
   carte_chaleur.addTo(map);
 }
 
+//enlever la carte de chaleur à la carte quand décochée
 function tricher_decochee() {
   map.removeLayer(carte_chaleur);
 }
+
 //lier la fonction à la checkbox
 if (activer_triche) {
   activer_triche.addEventListener("change", function () {
