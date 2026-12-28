@@ -155,6 +155,22 @@ Flight::route('POST /api/score', function () {
 
 });
 
+//RECUPERATION SCORE PAR API
+Flight::route('GET /api/score', function () {
+
+    $host = 'db';
+    $port = 5432;
+    $dbname = 'mydb';
+    $user = 'postgres';
+    $pass = 'postgres';
+
+    $link = pg_connect("host=$host port=$port dbname=$dbname user=$user password=$pass");
+    $query = pg_query($link, "SELECT pseudo, temps FROM score ORDER BY temps DESC");
+    $scores = pg_fetch_all($query) ?: [];
+
+    Flight::json($scores);
+});
+
 //ACCUEIL ET TABLEAU DES SCORES
 Flight::route('/score', function() {
     Flight::render('accueil');
