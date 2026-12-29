@@ -19,11 +19,8 @@ Vue.createApp({
             afficher_code: false,
             code: null,
             carnet_de_grimpe: [],
-            inventaire: [],
             triche: false,
-
-            // Nombre total d'objets à récupérer
-            // La carte bleue ne compte pas dans la progression
+            cur_spot : { nom: '', illustration: '', description: '', departement: '' },
             total_objets: 0,
         };
     },
@@ -136,6 +133,7 @@ Vue.createApp({
                             code: object.code,
                             cotation: object.cotation,
                             description: object.description,
+                            departement: object.departement,
                         });
 
                         console.log(feature.get('id_bloque'));
@@ -216,18 +214,22 @@ Vue.createApp({
                     cotation: feature.get('cotation'),
                 });
 
-                // 2. On retire l'objet de la carte
+                // 2. On l'affiche dans illustration
+                this.cur_spot.illustration = feature.get('photo')
+                this.cur_spot.description = feature.get('description')
+                this.cur_spot.nom = feature.get('nom')
+                this.cur_spot.departement = feature.get('departement')
+
+                // 3. On retire l'objet de la carte
                 this.couche_objets.removeFeature(feature);
 
-                // 3. On actualise le panneau indications
+                // 4. On actualise le panneau indications
                 this.afficheIndications(feature.get('id_suivant'));
 
             // Si l'objet est bloqué par un code
             } else if (feature.get('type_objet') == 'bloque_code') {
 
                 alert(feature.get('indice_bloque'));
-
-                console.log('cet objet est bloqué par un code');
 
                 // On propose la saisie d'un code
                 this.afficher_code = true;
@@ -293,7 +295,6 @@ Vue.createApp({
                         // On le supprime de la carte
                         this.couche_objets.removeFeature(feature);
 
-                        // CORRECTION PRÉCÉDENTE :
                         // Masquer et réinitialiser le formulaire
                         this.afficher_code = false;
                         this.code = null;

@@ -117,8 +117,6 @@
                         <!-- <img :src="'/assets/img/' + objet.photo"
                                 width="40"> -->
                         {{ objet.nom }} - {{ objet.cotation }}
-
-
                     </li>
 
                 </ul>
@@ -128,9 +126,10 @@
             <!-- Illustrations -->
             <div id="illustration">
                 <!-- afficher le dernier spot découvert -->
-                <img v-if="carnet_de_grimpe.length > 0"
-                    :src="'/assets/img/' + carnet_de_grimpe[carnet_de_grimpe.length - 1].photo"
-                    alt="Dernier spot découvert">
+                <img v-if="cur_spot.illustration != ''" :src="'/assets/img/' + cur_spot.illustration" alt="Dernier spot découvert">
+                <p>{{ cur_spot.nom }}</p>
+                <p>{{ cur_spot.description }}</p>
+                <p>{{ cur_spot.departement }}</p>
             </div>
 
             <!-- Ecran de victoire -->
