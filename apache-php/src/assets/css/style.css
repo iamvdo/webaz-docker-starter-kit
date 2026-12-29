@@ -91,13 +91,51 @@ button:focus-visible {
   grid-template-rows: 1fr 300px;
 }
 
+/* Illustration du dernier spot découvert */
 #illustration {
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--fond-clair);
-  display: flex;
-  justify-content: center;  /* centre l'image si elle est plus étroite que le bloc */
   grid-area: illustration;
+
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+
+  padding: 1rem;
+
+  background: var(--fond-clair);
+  border: 2px solid var(--fond-fonce);
+  border-radius: 12px;
+}
+
+/* Image du spot */
+#illustration img {
+  width: 40%;
+  height: 100%;
+
+  object-fit: cover;
+
+  border-radius: 8px;
+}
+
+/* Informations du spot */
+#infos_illustration {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* Nom du spot */
+#infos_illustration h2 {
+  margin-top: 0;
+  color: var(--accent-fonce);
+}
+
+/* Description */
+#infos_illustration p {
+  line-height: 1.5;
+  text-align: justify;
 }
 
 /* Enfants N-1*/

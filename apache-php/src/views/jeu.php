@@ -131,6 +131,29 @@
                 <p>{{ cur_spot.description }}</p>
                 <p>{{ cur_spot.departement }}</p>
             </div>
+            <!-- Illustrations -->
+            <div id="illustration">
+
+                <!-- Image du dernier spot découvert -->
+                <img v-if="cur_spot.illustration != ''"
+                    :src="'/assets/img/' + cur_spot.illustration"
+                    alt="Dernier spot découvert">
+
+                <!-- Informations du spot -->
+                <div id="infos_illustration">
+
+                    <h2 v-if="cur_spot.nom != ''">{{ cur_spot.nom }}</h2>
+
+                    <p v-if="cur_spot.description != ''">{{ cur_spot.description }}</p>
+
+                    <p v-if="cur_spot.departement != ''">📍 {{ cur_spot.departement }}</p>
+
+                    <p v-if="cur_spot.nom == ''">Aucun spot découvert pour le moment.</p>
+                </div>
+            </div>
+            
+
+            
 
             <!-- Ecran de victoire -->
             <!-- Il apparaît uniquement lorsque victoire vaut true -->
