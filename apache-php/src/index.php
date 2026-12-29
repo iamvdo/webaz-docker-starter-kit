@@ -43,7 +43,7 @@ function Objet($objet)
 
 
 //ROUTE AFFICHAGE DU JEU ET ROUTE TEST CONNEXION BDD
-Flight::route('/', function() {
+Flight::route('/jeu', function() {
     Flight::render('plan');
 });
 
@@ -169,14 +169,14 @@ Flight::route('GET /api/score', function () {
 
     //requête pour retirer les valeurs où le pseudo est vide ou le temps égal à zéro et sélectionner les autres dans l'ordre ascendant en secondes 
     $query = pg_query($link, "DELETE FROM score WHERE pseudo IS NULL OR TRIM(pseudo) = '' OR temps IS NULL OR temps <= 0;
-    SELECT pseudo, temps FROM score ORDER BY temps ASC");
+    SELECT pseudo, temps FROM score ORDER BY temps ASC LIMIT 10");
     $scores = pg_fetch_all($query) ?: [];
 
     Flight::json($scores);
 });
 
 //ACCUEIL ET TABLEAU DES SCORES
-Flight::route('/score', function() {
+Flight::route('/', function() {
     Flight::render('accueil');
     
 });
