@@ -114,11 +114,10 @@
                 <ul>
 
                     <li v-for="objet in carnet_de_grimpe">
+                        <!-- <img :src="'/assets/img/' + objet.photo"
+                                width="40"> -->
+                        {{ objet.nom }} - {{ objet.cotation }}
 
-                        <img :src="'/assets/img/' + objet.photo"
-                                width="40">
-
-                        {{ objet.nom }}
 
                     </li>
 

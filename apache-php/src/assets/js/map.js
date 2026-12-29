@@ -112,7 +112,6 @@ Vue.createApp({
                 .then(response => response.json())
                 .then(objects => {
 
-                    // AJOUT : compter les objets nécessaires à la victoire
                     // Les objets de type "code" ne sont pas comptabilisés
                     this.total_objets = objects.filter(object =>
                         ['recuperable', 'bloque_objet', 'bloque_code']
@@ -135,6 +134,8 @@ Vue.createApp({
                             indice: object.indice,
                             id_suivant: object.id_suivant,
                             code: object.code,
+                            cotation: object.cotation,
+                            description: object.description,
                         });
 
                         console.log(feature.get('id_bloque'));
@@ -152,7 +153,6 @@ Vue.createApp({
                         this.couche_objets.addFeature(feature);
                     });
 
-                    // MODIFICATION : vérifier que la liste contient
                     // au moins un objet avant d'afficher les indications
                     if (objects.length > 0) {
                         this.afficheIndications(objects[0].id);
@@ -201,7 +201,6 @@ Vue.createApp({
 
             var id = feature.get('id_bloque');
 
-            // CORRECTION PRÉCÉDENTE :
             // Vérifier le type de l'objet avant de le récupérer
             if (feature.get('type_objet') == 'recuperable' ||
                 (feature.get('type_objet') == 'bloque_objet' &&
@@ -214,7 +213,7 @@ Vue.createApp({
                 this.carnet_de_grimpe.push({
                     id: feature.get('id'),
                     nom: feature.get('nom'),
-                    photo: feature.get('photo'),
+                    cotation: feature.get('cotation'),
                 });
 
                 // 2. On retire l'objet de la carte
@@ -236,7 +235,6 @@ Vue.createApp({
             // Si c'est un objet qui affiche un code
             } else if (feature.get('type_objet') == 'code') {
 
-                // CORRECTION PRÉCÉDENTE :
                 // Vérifier que l'objet nécessaire a été récupéré
                 if (id && !this.debloquerObjet(feature)) {
                     alert(feature.get('indice_bloque'));
@@ -277,7 +275,6 @@ Vue.createApp({
 
                         console.log("Bon code");
 
-                        // CORRECTION PRÉCÉDENTE :
                         // Récupérer le van et non la carte bleue
                         var feature = this.getFeature(2);
 
