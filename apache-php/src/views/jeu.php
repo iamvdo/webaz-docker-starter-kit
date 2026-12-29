@@ -126,6 +126,14 @@
 
             </div>
 
+            <!-- Illustrations -->
+            <div id="illustration">
+                <!-- afficher le dernier spot découvert -->
+                <img v-if="carnet_de_grimpe.length > 0"
+                    :src="'/assets/img/' + carnet_de_grimpe[carnet_de_grimpe.length - 1].photo"
+                    alt="Dernier spot découvert">
+            </div>
+
             <!-- Ecran de victoire -->
             <!-- Il apparaît uniquement lorsque victoire vaut true -->
             <div v-if="victoire"
@@ -163,14 +171,6 @@
 
             </div>
 
-        </div>
-
-        <!-- Illustrations -->
-        <div id="illustration">
-            <!-- afficher le dernier spot découvert -->
-            <img v-if="carnet_de_grimpe.length > 0"
-                :src="'/assets/img/' + carnet_de_grimpe[carnet_de_grimpe.length - 1].photo"
-                alt="Dernier spot découvert">
         </div>
 
     </div>

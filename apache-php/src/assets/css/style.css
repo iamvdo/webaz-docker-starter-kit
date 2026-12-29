@@ -26,6 +26,7 @@ body {
   color: var(--texte);
   font-family: "Trebuchet MS", Verdana, sans-serif;
   text-align: center;
+  height: 100dvh
 }
 
 
@@ -72,26 +73,31 @@ button:focus-visible {
 /* Parent N*/
 #plateau {
   width: 100%;              /* le body centre ses enfants : sans ça, #plateau se réduit à son contenu */
+  flex: 1; min-height: 0;
 }
 
 /* Enfant N */
 #jeu {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 5fr) minmax(0, 1fr);
+  grid-template-rows: 500px 300px;          /* carte : 500px, illustration : 300px */
+  grid-template-areas:
+    "panneau map carnet"
+    "panneau illustration carnet";
   gap: 1rem;
   width: 100%;
-  height: 500px;
-  flex-direction: row;
   padding: 1rem;
+  height: 100%;
+  grid-template-rows: 1fr 300px;
 }
 
 #illustration {
-  height: 300px;            /* hauteur fixe, inchangée */
-  margin: 0 1rem 1rem;
   border-radius: 12px;
   overflow: hidden;
   background: var(--fond-clair);
   display: flex;
   justify-content: center;  /* centre l'image si elle est plus étroite que le bloc */
+  grid-area: illustration;
 }
 
 /* Enfants N-1*/
@@ -100,11 +106,13 @@ button:focus-visible {
   background-color: #fff;
   display: flex;
   flex-direction: column;
+  grid-area: panneau;
 }
 
 #map {
   flex: 5;
   background-color: #fff;
+  grid-area: map;
 }
 
 #carnet_de_grimpe {
@@ -114,6 +122,7 @@ button:focus-visible {
   flex-direction: column;
   padding: 0;
   min-width: 0;
+  grid-area: carnet;
 }
 
 /* Petits enfants */
@@ -160,27 +169,28 @@ button:focus-visible {
 /* SAISIE DU CODE */
 .saisie-code {
   margin-top: 1rem;
-  padding: 1rem;
+  padding: .75rem;                    /* moins de marge interne */
   background: var(--fond);
   border-left: 5px solid var(--accent);
   border-radius: 8px;
   text-align: center;
+  min-width: 0;                       /* autorise l'encart à rétrécir */
 }
 
 .saisie-code h3 {
-  margin: 0 0 .75rem;
-  font-size: 1rem;
+  margin: 0 0 .5rem;
+  font-size: .9rem;
   color: var(--texte);
 }
 
 .saisie-code input {
-  width: 100%;
-  max-width: 10rem;
-  padding: .6rem;
+  width: 100%;                        /* suit la largeur de l'encart */
+  min-width: 0;
+  padding: .4rem;
   font: inherit;
-  font-size: 1.5rem;
+  font-size: 1.1rem;                  /* plus petit */
   text-align: center;
-  letter-spacing: .5rem;
+  letter-spacing: .3rem;              /* chiffres moins espacés */
   color: var(--texte);
   background: #fff;
   border: 2px solid var(--texte);
@@ -195,6 +205,13 @@ button:focus-visible {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(209, 88, 31, 0.3);
+}
+
+.saisie-code button {
+  width: 100%;
+  margin-top: .5rem;
+  padding: .5rem;
+  font-size: 1rem;
 }
 
 
