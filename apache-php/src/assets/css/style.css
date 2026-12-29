@@ -2,6 +2,8 @@
 
 :root {
   --fond: #e9ecdf;
+  --fond-clair:  #f4f5ef;   /* plus claire (clarté 95 %) */
+  --fond-fonce:  #d3d9bf;   /* plus foncée (clarté 80 %) */
   --texte: #23301f;
   --accent: #d1581f;
   --accent-fonce: #a8430f;
@@ -11,21 +13,21 @@
   box-sizing: border-box;
 }
 
-/* Centre le contenu au milieu de l'écran */
 body {
   margin: 0;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  padding: 1.5rem;
+  justify-content: flex-start;   /* le contenu commence en haut */
+  gap: 0;                        /* pas d'espace entre barre et jeu */
+  padding: 0;                    
   background: var(--fond);
   color: var(--texte);
   font-family: "Trebuchet MS", Verdana, sans-serif;
   text-align: center;
 }
+
 
 h1 {
   margin: 0;
@@ -67,19 +69,65 @@ button:focus-visible {
 }
 
 /* Plateau */
+/* Parent N*/
+#plateau {
+  width: 100%;              /* le body centre ses enfants : sans ça, #plateau se réduit à son contenu */
+}
+
+/* Enfant N */
 #jeu {
   display: flex;
   gap: 1rem;
   width: 100%;
   height: 500px;
+  flex-direction: row;
+  padding: 1rem;
 }
 
-/* CARNET DE GRIMPE */
+#illustration {
+  height: 300px;            /* hauteur fixe, inchangée */
+  margin: 0 1rem 1rem;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--fond-clair);
+  display: flex;
+  justify-content: center;  /* centre l'image si elle est plus étroite que le bloc */
+}
+
+/* Enfants N-1*/
 #panneau {
   flex: 1;
   background-color: #fff;
   display: flex;
   flex-direction: column;
+}
+
+#map {
+  flex: 5;
+  background-color: #fff;
+}
+
+#carnet_de_grimpe {
+  flex: 1;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  min-width: 0;
+}
+
+/* Petits enfants */
+#jeu > * {
+  border-radius: 12px;
+  overflow: hidden;      /* coupe le contenu qui dépasse des coins arrondis */
+}
+
+#carnet_de_grimpe > * {
+  margin: 5%;            
+}
+
+#panneau > * {
+  margin: 5%;            
 }
 
 #indications {
@@ -88,20 +136,6 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   padding: 5%;
-}
-
-#carnet_de_grimpe {
-  flex: 2;
-  background-color: #fff;
-  display: flex;
-  flex-direction: column;
-  padding: 5%;
-}
-
-/* MAP */
-#map {
-  flex: 5;
-  background-color: #fff;
 }
 
 #panneau p {
@@ -113,6 +147,14 @@ button:focus-visible {
   color: white;
   text-decoration: none;
   font-weight: bold;
+}
+
+#illustration img {
+  display: block;
+  height: 100%;             /* toute la hauteur du parent */
+  width: auto;              /* la largeur se calcule d'après le ratio de la photo */
+  max-width: 100%;          /* ne dépasse jamais la largeur du bloc */
+  object-fit: contain;      /* si max-width coupe la largeur, la photo reste entière */
 }
 
 /* SAISIE DU CODE */
@@ -157,7 +199,7 @@ button:focus-visible {
 
 
 /* ======================================== */
-/* AJOUT : BARRE DE PROGRESSION             */
+/* BARRE DE PROGRESSION             */
 /* ======================================== */
 
 /* Conteneur de la barre de progression */
@@ -187,18 +229,10 @@ button:focus-visible {
   margin: .4rem 0 0;
   font-size: .9rem;
 }
-
-/* MODIFICATION : permettre de défiler dans le panneau
-   si le contenu dépasse la hauteur disponible */
 #panneau {
   min-width: 0;
   overflow-y: auto;
 }
-
-
-/* ======================================== */
-/* AJOUT : ÉCRAN DE VICTOIRE                */
-/* ======================================== */
 
 /* Fond qui recouvre l'ensemble de la page */
 .victoire-fond {
@@ -258,3 +292,4 @@ button:focus-visible {
   margin-top: 1rem;
   color: var(--texte);
 }
+

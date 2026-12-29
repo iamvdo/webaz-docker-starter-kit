@@ -163,8 +163,7 @@ Vue.createApp({
         // Affiche indications
         afficheIndications(id) {
 
-            // AJOUT : si le jeu est terminé, il n'y a plus
-            // besoin d'afficher de nouvelles indications
+            // Si le jeu est terminé, il n'y a plus besoin d'afficher de nouvelles indications
             if (this.victoire || !id) {
                 this.indication = null;
                 this.afficher_code = false;
@@ -175,8 +174,7 @@ Vue.createApp({
                 .then(response => response.json())
                 .then(object => {
 
-                    // MODIFICATION : afficher les indications
-                    // uniquement si le jeu n'est pas terminé
+                    // Afficher les indications uniquement si le jeu n'est pas terminé
                     if (!this.victoire) {
                         this.indication = object;
                     }
@@ -196,8 +194,7 @@ Vue.createApp({
         // Action au clic sur un objet
         recuperer(feature) {
 
-            // AJOUT : empêcher de récupérer des objets
-            // lorsque le jeu est terminé
+            // Empêcher de récupérer des objets lorsque le jeu est terminé
             if (this.victoire) return;
 
             console.log('Récuperer :', feature);
@@ -260,8 +257,7 @@ Vue.createApp({
         // Vérifier code
         verifierCode(id) {
 
-            // AJOUT : empêcher la validation d'un code
-            // lorsque le jeu est terminé
+            // Empêcher la validation d'un code lorsque le jeu est terminé
             if (this.victoire) return;
 
             console.log("Vérifier code");
@@ -331,4 +327,4 @@ Vue.createApp({
             this.couche_carte_chaleur.setVisible(this.triche);
         },
     },
-}).mount('#jeu');
+}).mount('#plateau');
