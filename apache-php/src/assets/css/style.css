@@ -14,6 +14,8 @@
 #message {
   color: white;
   width: 30%;
+  font-family: "Actor", sans-serif;
+  margin-right: 20px;
 }
 
 #message_jeu {
@@ -22,6 +24,7 @@
   background: rgb(244, 165, 218);
   border: 2px solid #da26d4;
   border-radius: 10px;
+  font-family: "Actor", sans-serif;
 }
 
 #Inventaire {
@@ -30,11 +33,12 @@
   background: rgb(244, 165, 218);
   border: 2px solid #da26d4;
   border-radius: 10px;
+  font-family: "Actor", sans-serif;
 }
 
 #objets_inventaire img {
-  width: 300px;
-  height: 300px;
+  max-width: 100px;
+  max-height: 100px;
   object-fit: contain;
   margin: 5px;
 }
@@ -51,6 +55,7 @@ body {
 
 #entete h1 {
   color: rgb(238, 238, 74);
+  font-family: "Aref Ruqaa", serif;
 }
 
 div h2 {
@@ -90,8 +95,17 @@ div h2 {
 }
 #triche label {
   color: rgb(238, 238, 74);
+  font-family: "Aref Ruqaa", serif;
 }
-
+#page_accueil {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  min-height: 100vh;
+  background-color: #da26d4;
+}
 #accueil {
   background-color: #da26d4;
   padding: 15px;
@@ -101,30 +115,105 @@ div h2 {
 
 #accueil h1 {
   color: rgb(238, 238, 74);
+  font-family: "Aref Ruqaa", serif;
+  text-shadow: 1px 1px 2px black;
 }
 
 #tableau_score {
-  background-color: #da26d4;
+  background-color: #580756;
   padding: 15px;
   text-align: center;
-}
-
-.bouton:hover,
-.bouton:focus {
   color: white;
-  background-color: #9b30ff;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.1),
-    0 0 1px 1px rgba(255, 255, 255, 0.3) inset,
-    0 1px rgba(255, 255, 255, 0.4) inset,
-    0 0 5px rgba(174, 58, 235, 1);
-  border-color: rgba(255, 255, 255, 0.2);
+  font-family: "Actor", sans-serif;
 }
 
-.bouton:active {
-  background-color: #7424bf;
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.6) inset,
-    0 1px 0 rgba(255, 255, 255, 0.3);
+#jeu {
+  align-items: center;
+}
+
+#bouton_jeu {
+  background-color: #da26d4;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 15px;
+  align-self: center;
+  border: 2px solid white;
+}
+
+#bouton_jeu:hover {
+  background-color: #320230;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+td,
+th,
+tr {
   border: 1px solid black;
+  padding: 8px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+
+#tableau_score table {
+  margin: 0 auto;
+}
+
+footer {
+  color: white;
+}
+
+/* adapter la taille des objets à l'écran pour les téléphones */
+@media (max-width: 768px) {
+  #jeu {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  #map {
+    width: 100%;
+    height: 60vh;
+  }
+
+  #message {
+    width: 100%;
+  }
+
+  #entete h1,
+  #accueil h1 {
+    font-size: 1.5rem;
+  }
+
+  #objets_inventaire img {
+    max-width: 70px;
+    max-height: 70px;
+  }
+
+  #page_accueil {
+    padding: 10px;
+  }
+
+  #tableau_score {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  td,
+  th {
+    padding: 4px;
+    font-size: 14px;
+  }
+
+  #bouton_jeu,
+  #bouton_accueil {
+    width: 100%;
+  }
 }

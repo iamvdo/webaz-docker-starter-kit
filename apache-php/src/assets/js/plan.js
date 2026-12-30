@@ -300,7 +300,7 @@ function afficherObjet(objet, objets) {
           Tu peux retenter ta chance, à tes risques et péril ...
         </p>
 
-        <button id="bouton_accueil" onclick="window.location.href='score'">
+        <button id="bouton_accueil" onclick="window.location.href='/'">
           Retour à l'accueil
         </button>
       `;
@@ -315,7 +315,7 @@ function afficherObjet(objet, objets) {
 function terminerPartie() {
   // arrêt chrono
   clearInterval(intervalChrono);
-  intervalChrono=null;
+  intervalChrono = null;
   // calcul temps
   tempsFinal = Math.floor((Date.now() - debutChrono) / 1000);
   //envoi score
@@ -326,7 +326,7 @@ function terminerPartie() {
     },
     body: JSON.stringify({
       pseudo: pseudo,
-      temps: tempsFinal
+      temps: tempsFinal,
     }),
   })
     .then((response) => response.json())
