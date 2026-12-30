@@ -7,15 +7,13 @@
     <title>Accueil</title>
     <!-- Lien fichier de style -->
     <link rel="stylesheet" href="/assets/css/style.css">
-</head>
-<body>
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=aref-ruqaa:700" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=actor:400" rel="stylesheet" /></head>
+<body id='page_accueil'>
     <div id='accueil'>
         <h1>Jeu de Louisag et Sidodo, étoiles montantes du ping pong</h1>
-    </div>
-
-    <!-- Bouton pour aller au jeu -->
-    <div id='jeu'>        
-        <button class = 'bouton' id="bouton_jeu" onclick="window.location.href='jeu'">Aller au jeu</button>
     </div>
 
     <div id='tableau_score'>
@@ -27,7 +25,12 @@
         </td>
         <tbody id="scores"></tbody>
     </div>
-    
+
+    <!-- Bouton pour aller au jeu -->
+    <div id='jeu'>        
+        <button id="bouton_jeu" onclick="window.location.href='jeu'">Aller au jeu</button>
+    </div>
+
     <!-- Lien fichier javascript -->
     <script src="/assets/js/accueil.js"></script>
 </body>
