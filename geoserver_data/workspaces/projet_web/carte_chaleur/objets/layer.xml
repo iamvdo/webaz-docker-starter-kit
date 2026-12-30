@@ -1,0 +1,17 @@
+<layer>
+  <name>objets</name>
+  <id>LayerInfoImpl-efc046e:1a2a7d445c2:-7fed</id>
+  <type>VECTOR</type>
+  <defaultStyle>
+    <id>StyleInfoImpl-efc046e:1a2a7d445c2:-7fe9</id>
+  </defaultStyle>
+  <resource class="featureType">
+    <id>FeatureTypeInfoImpl-efc046e:1a2a7d445c2:-7fee</id>
+  </resource>
+  <attribution>
+    <logoWidth>0</logoWidth>
+    <logoHeight>0</logoHeight>
+  </attribution>
+  <dateCreated>2026-12-26 17:05:46.663 UTC</dateCreated>
+  <dateModified>2026-12-26 17:14:25.273 UTC</dateModified>
+</layer>

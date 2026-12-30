@@ -1,0 +1,222 @@
+/* Pour la page de jeu */
+#jeu {
+  display: flex;
+  gap: 20px;
+}
+
+#map {
+  height: 700px;
+  width: 70%;
+  border: 5px solid rgb(238, 238, 74);
+  border-radius: 15px;
+  box-sizing: border-box;
+}
+
+#message {
+  color: white;
+  width: 30%;
+  font-family: "Actor", sans-serif;
+  margin-right: 20px;
+}
+
+#message_jeu {
+  margin-top: 20px;
+  padding: 15px;
+  background: rgb(244, 165, 218);
+  border: 2px solid #da26d4;
+  border-radius: 10px;
+  font-family: "Actor", sans-serif;
+}
+
+#Inventaire {
+  margin-top: 20px;
+  padding: 15px;
+  background: rgb(244, 165, 218);
+  border: 2px solid #da26d4;
+  border-radius: 10px;
+  font-family: "Actor", sans-serif;
+}
+
+#objets_inventaire img {
+  max-width: 100px;
+  max-height: 100px;
+  object-fit: contain;
+  margin: 5px;
+}
+
+body {
+  background-color: black;
+}
+
+#entete {
+  background-color: #da26d4;
+  padding: 15px;
+  text-align: center;
+}
+
+#entete h1 {
+  color: rgb(238, 238, 74);
+  font-family: "Aref Ruqaa", serif;
+}
+
+div h2 {
+  color: #da26d4;
+}
+
+#bouton_accueil {
+  background-color: #da26d4;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 15px;
+}
+
+#bouton_accueil:hover {
+  background-color: #881c84;
+}
+
+#entete #chrono {
+  color: white;
+}
+
+#triche {
+  margin-top: 20px;
+  width: fit-content;
+  height: fit-content;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background-color: #da26d4;
+  border: 2px solid pink;
+  border-radius: 10px;
+  font-size: 14px;
+}
+#triche label {
+  color: rgb(238, 238, 74);
+  font-family: "Aref Ruqaa", serif;
+}
+
+/* Pour la page d'accueil */
+#page_accueil {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  min-height: 100vh;
+  background-color: #da26d4;
+}
+#accueil {
+  background-color: #da26d4;
+  padding: 15px;
+  text-align: center;
+  padding-bottom: 10px;
+}
+
+#accueil h1 {
+  color: rgb(238, 238, 74);
+  font-family: "Aref Ruqaa", serif;
+  text-shadow: 1px 1px 2px black;
+}
+
+#tableau_score {
+  background-color: #580756;
+  padding: 15px;
+  text-align: center;
+  color: white;
+  font-family: "Actor", sans-serif;
+}
+
+#jeu {
+  align-items: center;
+}
+
+#bouton_jeu {
+  background-color: #da26d4;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 15px;
+  align-self: center;
+  border: 2px solid white;
+}
+
+#bouton_jeu:hover {
+  background-color: #320230;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+td,
+th,
+tr {
+  border: 1px solid black;
+  padding: 8px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+
+#tableau_score table {
+  margin: 0 auto;
+}
+
+footer {
+  color: white;
+}
+
+/* adapter la taille des objets à l'écran pour les téléphones */
+@media (max-width: 768px) {
+  #jeu {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  #map {
+    width: 100%;
+    height: 60vh;
+  }
+
+  #message {
+    width: 100%;
+  }
+
+  #entete h1,
+  #accueil h1 {
+    font-size: 1.5rem;
+  }
+
+  #objets_inventaire img {
+    max-width: 70px;
+    max-height: 70px;
+  }
+
+  #page_accueil {
+    padding: 10px;
+  }
+
+  #tableau_score {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  td,
+  th {
+    padding: 4px;
+    font-size: 14px;
+  }
+
+  #bouton_jeu,
+  #bouton_accueil {
+    width: 100%;
+  }
+}
