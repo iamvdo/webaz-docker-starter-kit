@@ -3,8 +3,17 @@
 declare(strict_types=1);
 require_once 'flight/Flight.php';
 
+//CONNEXION BDD
+//Connexion à la base de données qui est mise dans la variable $db
+$host = 'db';
+$port = 5432;
+$dbname = 'mydb';
+$user = 'postgres';
+$pass = 'postgres';
 
+$link = pg_connect("host=$host port=$port dbname=$dbname user=$user password=$pass");
 
+Flight::set('db', $link);
 
 
 //CONVERSION DONNÉES OBJETS
@@ -41,24 +50,15 @@ function Objet($objet)
 
 
 
-
 //ROUTE AFFICHAGE DU JEU ET ROUTE TEST CONNEXION BDD
 Flight::route('/jeu', function() {
     Flight::render('plan');
 });
 
 Flight::route('/test-db', function () {
-    $host = 'db';
-    $port = 5432;
-    $dbname = 'mydb';
-    $user = 'postgres';
-    $pass = 'postgres';
-
-// Connexion BDD
-    $link = pg_connect("host=$host port=$port dbname=$dbname user=$user password=$pass");
-
+    $db = Flight::get('db');
     $sql = "SELECT * FROM objets";
-    $query = pg_query($link, $sql);
+    $query = pg_query($db, $sql);
     $results = pg_fetch_all($query);
     Flight::json($results);
 });
@@ -70,20 +70,12 @@ Flight::route('/test-db', function () {
 // RÉCUPÉRATION OBJETS API
 // route get utilisée par javascript pour récupérer objets depuis BDD
 Flight::route('/api/objets', function () {
-    $host = 'db';
-    $port = 5432;
-    $dbname = 'mydb';
-    $user = 'postgres';
-    $pass = 'postgres';
-
-// connexion BDD
-    $link = pg_connect("host=$host port=$port dbname=$dbname user=$user password=$pass");
-
+    $db = Flight::get('db');
 // récupération objets, avec transformation des géométries en données GeoJSON
 // pour que ce soit exploitable dans leaflet
     $sql = "SELECT *, ST_AsGeoJSON(geom) AS geom_geojson
     FROM objets";
-    $query = pg_query($link, $sql);
+    $query = pg_query($db, $sql);
     $results = pg_fetch_all($query);
 
     foreach ($results as &$objet) {
@@ -100,18 +92,12 @@ Flight::route('/api/objets', function () {
 // RÉCUPÉRATION OBJETS PAR ID
 // route get utilisée par javascript pour récupérer objets par id depuis BDD
 Flight::route('/api/objets/@id', function ($id) {
-    $host = 'db';
-    $port = 5432;
-    $dbname = 'mydb';
-    $user = 'postgres';
-    $pass = 'postgres';
-
-// connexion BDD
-    $link = pg_connect("host=$host port=$port dbname=$dbname user=$user password=$pass");
+    
+    $db = Flight::get('db');
 // sélection objet dont id correspond à url
     $sql = "SELECT *, ST_AsGeoJSON(geom) AS geom_geojson
     FROM objets WHERE id=$1";
-    $query = pg_query_params($link, $sql,[$id]);
+    $query = pg_query_params($db, $sql,[$id]);
     $result = pg_fetch_assoc($query);
     $result=Objet($result);
     Flight::json($result);
@@ -121,25 +107,19 @@ Flight::route('/api/objets/@id', function ($id) {
 // ENREGISTREMENT SCORE API
 // route post en fin de partie pour enregistrer pseudo et temps
 Flight::route('POST /api/score', function () {
-
-    $host = 'db';
-    $port = 5432;
-    $dbname = 'mydb';
-    $user = 'postgres';
-    $pass = 'postgres';
+    $db = Flight::get('db');
 
     $donnees = json_decode(file_get_contents('php://input'), true);
 
     $pseudo = trim($donnees["pseudo"] ?? '');
     $temps = $donnees["temps"] ?? null;
 
-    $link = pg_connect("host=$host port=$port dbname=$dbname user=$user password=$pass");
 // returning permet de récupérer id du nouveau score
     $sql = "INSERT INTO score (pseudo, temps)
             VALUES ($1, $2)
             RETURNING id";
 
-    $query = pg_query_params($link, $sql, [
+    $query = pg_query_params($db, $sql, [
         $pseudo,
         (int)$temps
     ]);
@@ -159,16 +139,10 @@ Flight::route('POST /api/score', function () {
 //route GET pour pouvoir accéder au score avec fetch
 Flight::route('GET /api/score', function () {
 
-    $host = 'db';
-    $port = 5432;
-    $dbname = 'mydb';
-    $user = 'postgres';
-    $pass = 'postgres';
-
-    $link = pg_connect("host=$host port=$port dbname=$dbname user=$user password=$pass");
+    $db = Flight::get('db');
 
     //requête pour retirer les valeurs où le pseudo est vide ou le temps égal à zéro et sélectionner les autres dans l'ordre ascendant en secondes 
-    $query = pg_query($link, "DELETE FROM score WHERE pseudo IS NULL OR TRIM(pseudo) = '' OR temps IS NULL OR temps <= 0;
+    $query = pg_query($db, "DELETE FROM score WHERE pseudo IS NULL OR TRIM(pseudo) = '' OR temps IS NULL OR temps <= 0;
     SELECT pseudo, temps FROM score ORDER BY temps ASC LIMIT 10");
     $scores = pg_fetch_all($query) ?: [];
 
